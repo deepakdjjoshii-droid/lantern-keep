@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "lantern-keep", "runtimeExecutable": "node", "runtimeArgs": ["tools/serve.mjs", "8795"], "port": 8795 }
+  ]
+}

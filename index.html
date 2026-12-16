@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Keep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lantern Keep">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#141a26">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; media-src 'self' data: blob:">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+  <div id="safe"></div>
+
+  <!-- In-game panel: right column in landscape, bottom bar in portrait -->
+  <aside id="panel" class="hidden">
+    <div class="stats">
+      <div class="stat" title="Lives"><span class="ico heart"></span><b id="sLives">20</b></div>
+      <div class="stat" title="Gold"><span class="ico coin"></span><b id="sGold">0</b></div>
+      <div class="stat" title="Wave"><span class="lbl">Wave</span><b id="sWave">0/0</b></div>
+    </div>
+    <div id="ctx"></div>
+    <div class="controls">
+      <button id="btnWave" class="btn primary wavebtn"><span id="waveLbl">Start</span><small id="waveSub"></small></button>
+      <button id="btnSpeed" class="btn round" aria-label="Game speed">1×</button>
+      <button id="btnPause" class="btn round" aria-label="Pause"><span class="ico pause"></span></button>
+    </div>
+  </aside>
+
+  <!-- Title -->
+  <section id="scrTitle" class="screen">
+    <div class="title-wrap">
+      <h1 class="logo"><span class="l1">Lantern</span><span class="l2">Keep</span></h1>
+      <p class="tagline">Light the way. Hold the keep.</p>
+      <div class="menu">
+        <button class="btn primary xl" id="btnContinue" hidden>Continue</button>
+        <button class="btn primary xl" id="btnPlay">Play</button>
+        <button class="btn xl" id="btnEndless">Endless</button>
+        <button class="btn xl" id="btnPerks">Upgrades <span class="pill" id="perkPill"></span></button>
+        <button class="btn xl" id="btnSettings">Settings</button>
+      </div>
+      <p class="offline" id="offlineNote"></p>
+    </div>
+  </section>
+
+  <!-- Level select -->
+  <section id="scrLevels" class="screen hidden">
+    <header class="bar">
+      <button class="btn round" data-back aria-label="Back"><span class="ico back"></span></button>
+      <h2>Choose a level</h2>
+      <div class="starcount"><span class="ico star"></span><b id="lvlStars">0</b></div>
+    </header>
+    <nav class="tabs" id="worldTabs"></nav>
+    <div class="grid" id="levelGrid"></div>
+  </section>
+
+  <!-- Upgrades -->
+  <section id="scrPerks" class="screen hidden">
+    <header class="bar">
+      <button class="btn round" data-back aria-label="Back"><span class="ico back"></span></button>
+      <h2>Upgrades</h2>
+      <div class="starcount"><span class="ico star"></span><b id="perkStars">0</b></div>
+    </header>
+    <p class="hint">Spend stars from your levels on lasting upgrades. You can refund them any time.</p>
+    <div class="perklist" id="perkList"></div>
+    <div class="center"><button class="btn" id="btnRefund">Refund all</button></div>
+  </section>
+
+  <!-- Endless -->
+  <section id="scrEndless" class="screen hidden">
+    <header class="bar">
+      <button class="btn round" data-back aria-label="Back"><span class="ico back"></span></button>
+      <h2>Endless</h2>
+      <div></div>
+    </header>
+    <p class="hint">Waves keep coming and keep getting stronger. How long can you last? Beat a level to play it here.</p>
+    <div class="grid" id="endlessGrid"></div>
+  </section>
+
+  <div id="toast"></div>
+  <div id="modal" class="hidden"><div class="card" id="modalCard"></div></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
